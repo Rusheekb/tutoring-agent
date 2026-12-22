@@ -1,8 +1,12 @@
 # Lyceum
 
-Personal AI tutors, one per class. Each tutor knows your grades, your weak spots and your exam dates, and it teaches by testing you: it won't move on until your answer is right.
+[![CI](https://github.com/Rusheekb/tutoring-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Rusheekb/tutoring-agent/actions/workflows/ci.yml)
 
-Built with Next.js 16, Claude, Drizzle and Turso (libSQL).
+**Personal AI tutors, one per class.** Each tutor knows your grades, your weak spots and your exam dates, and it teaches by testing you: it won't move on until your answer is right.
+
+**[Live demo](https://tutoring-agent-zeta.vercel.app)** · Next.js 16 · React 19 · TypeScript · Claude · Drizzle · Turso (libSQL) · Tailwind CSS 4
+
+![A mastery session in progress: the tutor grades an answer, re-explains after a miss, and the plan and score update alongside](docs/screenshots/session.png)
 
 ## What it does
 
@@ -15,6 +19,19 @@ Built with Next.js 16, Claude, Drizzle and Turso (libSQL).
   - **Ask**: bring a question; get a short explanation and a check that it landed.
 - **Progress the app actually tracks.** The plan, the current step, attempts, final-test results, accuracy and streaks are recorded by the app through tool calls, not inferred from chat text, so the sidebar and dashboard are always right and a mastery session can't be marked complete before the final test is done.
 - **Memory across sessions.** Each new session starts with a summary of the last few, so the tutor builds on them instead of starting cold.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Dashboard with streak, sessions in progress, tutors and upcoming exams](docs/screenshots/dashboard.png) | ![A tutor's home: start a session, see where you stand](docs/screenshots/tutor.png) |
+| **Dashboard.** Streak, accuracy, sessions to pick back up, upcoming exams and topics worth a session. | **Tutor home.** Start a Mastery, Drill or Ask session; suggested topics come from your profile. |
+| ![Building a tutor with a live preview](docs/screenshots/builder.png) | ![The learner profile editor in dark mode](docs/screenshots/profile.png) |
+| **Tutor builder.** Name, icon, colour, teaching style and grading standard, with a live preview. | **Learner profile.** Grades, struggles, strengths, exams and scores. Notes the tutor added itself are labelled. |
+
+<p align="center"><img src="docs/screenshots/session-dark.png" alt="The same session in dark mode" width="820"></p>
+
+Screenshots use sample data.
 
 ## Run it locally
 
