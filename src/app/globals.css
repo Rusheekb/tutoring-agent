@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Tokens ──────────────────────────────────────────────────────────────
+   Warm paper, near-black ink, one accent. The accent is derived from a hue
+   and chroma (--th / --tc) so every tutor can carry its own colour: put
+   `.tint` on an element and set those two variables inline. */
+
+:root {
+  color-scheme: light;
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --sunken: #f3f1ec;
+  --ink: #1b1a17;
+  --ink-2: #57544d;
+  --ink-3: #8c8980;
+  --line: #e8e5de;
+  --line-strong: #d5d1c8;
+  --good: oklch(0.52 0.13 152);
+  --good-soft: oklch(0.95 0.045 152);
+  --bad: oklch(0.55 0.2 27);
+  --bad-soft: oklch(0.955 0.03 27);
+  --warn: oklch(0.6 0.14 70);
+  --warn-soft: oklch(0.96 0.05 85);
+  --shadow-color: 40 30% 20%;
+  --th: 265;
+  --tc: 0.19;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f0f0e;
+  --surface: #181817;
+  --sunken: #1f1f1d;
+  --ink: #f1efe9;
+  --ink-2: #b3b0a7;
+  --ink-3: #807d75;
+  --line: #2a2927;
+  --line-strong: #3a3936;
+  --good: oklch(0.76 0.14 152);
+  --good-soft: oklch(0.29 0.05 152);
+  --bad: oklch(0.74 0.16 27);
+  --bad-soft: oklch(0.29 0.06 27);
+  --warn: oklch(0.8 0.13 80);
+  --warn-soft: oklch(0.3 0.05 80);
+  --shadow-color: 0 0% 0%;
+}
+
+:root,
+.tint {
+  --accent: oklch(0.52 var(--tc) var(--th));
+  --accent-ink: oklch(0.43 var(--tc) var(--th));
+  --accent-soft: oklch(0.955 calc(var(--tc) * 0.2) var(--th));
+  --accent-line: oklch(0.88 calc(var(--tc) * 0.4) var(--th));
+  --accent-contrast: #ffffff;
+}
+
+[data-theme="dark"],
+[data-theme="dark"] .tint {
+  --accent: oklch(0.74 calc(var(--tc) * 0.85) var(--th));
+  --accent-ink: oklch(0.84 calc(var(--tc) * 0.6) var(--th));
+  --accent-soft: oklch(0.27 calc(var(--tc) * 0.32) var(--th));
+  --accent-line: oklch(0.38 calc(var(--tc) * 0.45) var(--th));
+  --accent-contrast: #11110f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  --shadow-card: 0 1px 2px hsl(var(--shadow-color) / 0.04), 0 1px 1px hsl(var(--shadow-color) / 0.03);
+  --shadow-lift: 0 1px 2px hsl(var(--shadow-color) / 0.05), 0 8px 24px -6px hsl(var(--shadow-color) / 0.12);
+  --shadow-float: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 24px 48px -12px hsl(var(--shadow-color) / 0.22);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.3s ease both;
+  --animate-blink: blink 1.2s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes blink {
+    0%,
+    80%,
+    100% {
+      opacity: 0.25;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type="date"] {
+    color-scheme: inherit;
+  }
+  dialog {
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: hsl(40 20% 8% / 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@utility scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* Faint dot grid used behind hero sections. */
+@utility dot-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* ── Tutor prose (rendered Markdown in chat) ─────────────────────────────── */
+
+.prose-tutor {
+  font-size: 0.9688rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.prose-tutor > * + * {
+  margin-top: 0.8em;
+}
+.prose-tutor strong {
+  font-weight: 600;
+}
+.prose-tutor ol,
+.prose-tutor ul {
+  padding-left: 1.35em;
+}
+.prose-tutor ol {
+  list-style: decimal;
+}
+.prose-tutor ul {
+  list-style: disc;
+}
+.prose-tutor li + li {
+  margin-top: 0.3em;
+}
+.prose-tutor li::marker {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.prose-tutor a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-tutor code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.36em;
+  border-radius: 6px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+}
+.prose-tutor pre {
+  padding: 0.9em 1em;
+  border-radius: 12px;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  font-size: 0.86em;
+  line-height: 1.55;
+}
+.prose-tutor pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.prose-tutor blockquote {
+  padding-left: 0.9em;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.prose-tutor table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.prose-tutor th,
+.prose-tutor td {
+  border: 1px solid var(--line);
+  padding: 0.35em 0.7em;
+  text-align: left;
+}
+.prose-tutor th {
+  background: var(--sunken);
+  font-weight: 600;
+}
+.prose-tutor hr {
+  border-color: var(--line);
+}
+.prose-tutor .katex {
+  font-size: 1.06em;
+}
+.prose-tutor .katex-display {
+  margin: 0.9em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
