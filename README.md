@@ -66,6 +66,9 @@ If you sign in with `ant`, also add `ANTHROPIC_PROFILE=default` to `.env.local` 
 | `ANTHROPIC_API_KEY` | for real tutoring | Claude API key. Without credentials the app stays in demo mode. |
 | `TURSO_DATABASE_URL` | in production | `libsql://…` URL of your Turso database. Unset means `file:./local.db`. |
 | `TURSO_AUTH_TOKEN` | in production | Token for that database. |
+| `RESEND_API_KEY` | for password reset emails | [Resend](https://resend.com) API key. Without it no email is sent; in development the email is printed to the terminal instead. |
+| `EMAIL_FROM` | no | Sender, such as `Lyceum <hello@yourdomain.com>`. Defaults to Resend's test sender, which only delivers to the address that owns the Resend account. Verify a domain in Resend to email anyone else. |
+| `APP_URL` | no | Origin used in emailed links. Vercel deployments detect it; set it if you use a custom domain or another host. |
 | `ANTHROPIC_MODEL` | no | Defaults to `claude-opus-5-6`. |
 | `TUTOR_EFFORT` | no | `low`, `medium` (default), `high`, `xhigh` or `max`. Higher is slower and costs more. |
 | `DAILY_MESSAGE_LIMIT` | no | Messages per user per UTC day. Default 150. |
@@ -77,7 +80,7 @@ The app needs a server (streaming responses, sessions, a database), so it can't 
 
 1. **Database.** Create a free database at [turso.tech](https://turso.tech), then copy its URL and create a token.
 2. **Host.** Import this repository into Vercel.
-3. **Environment variables.** Add `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` and `ANTHROPIC_API_KEY`.
+3. **Environment variables.** Add `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` and `ANTHROPIC_API_KEY`. Add `RESEND_API_KEY` to turn on password reset emails.
 4. **Deploy.** `npm run build` applies database migrations before building, so the schema is created on the first deploy and kept current after that.
 
 Things to know before you share the link:
@@ -111,7 +114,7 @@ A few decisions worth knowing about:
 - **Conversations are stored exactly as Claude produced them** and replayed unchanged, which keeps Claude's reasoning valid across turns and makes prompt caching effective. A session's system prompt is frozen when it starts; later profile edits are appended to the conversation as notes instead of rewriting it.
 - **Every round of a turn is written in one batch**, so a dropped connection or a reload never leaves a half-recorded answer. The browser picks an interrupted reply back up by itself.
 - **If Claude's safety classifiers decline a request**, the API retries it once on a fallback model, server-side. If that is declined too, the message is left out of the session so it can't jam it.
-- **Auth is built in**: scrypt password hashes, database-backed sessions in an httpOnly cookie, and login throttling. There is no email verification or password reset yet.
+- **Auth is built in**: scrypt password hashes, database-backed sessions in an httpOnly cookie, and login throttling. Password reset emails a single-use link that expires in 30 minutes; only a hash of the token is stored, requests are throttled, and the form never says whether an address has an account. There is no email verification yet.
 
 ## Scripts
 

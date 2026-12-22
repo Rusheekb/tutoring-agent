@@ -63,6 +63,13 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               required
             />
           </Field>
+          {!signup && (
+            <p className="-mt-1 text-right text-[0.8125rem]">
+              <Link href="/forgot-password" className="text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
+                Forgot password?
+              </Link>
+            </p>
+          )}
           <Button type="submit" size="lg" className="w-full" disabled={pending}>
             {pending && <Spinner />}
             {signup ? "Create account" : "Sign in"}

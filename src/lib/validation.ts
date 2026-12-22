@@ -27,6 +27,13 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Enter your password").max(200),
 });
 
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z.object({
+  token: z.string().min(1).max(200),
+  password: signupSchema.shape.password,
+});
+
 export const tutorSchema = z.object({
   name: line(40).min(1, "Give your tutor a name"),
   subject: line(60).min(1, "What subject is this tutor for?"),

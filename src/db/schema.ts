@@ -41,6 +41,24 @@ export const authSessions = sqliteTable(
   (t) => [index("auth_sessions_user_idx").on(t.userId)],
 );
 
+/**
+ * Password reset links. `id` is the SHA-256 of the emailed token, never the
+ * token itself, so a leaked database can't be used to reset anyone's password.
+ * A row is deleted the moment it is used.
+ */
+export const passwordResetTokens = sqliteTable(
+  "password_reset_tokens",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("password_reset_tokens_user_idx").on(t.userId)],
+);
+
 export const tutors = sqliteTable(
   "tutors",
   {
@@ -128,7 +146,7 @@ export const messages = sqliteTable(
   (t) => [index("messages_session_idx").on(t.sessionId, t.id)],
 );
 
-/** Fixed-window counters: daily message budgets, login throttling, streaks. */
+/** Fixed-window counters: daily message budgets, login and password reset throttling, streaks. */
 export const counters = sqliteTable(
   "counters",
   {

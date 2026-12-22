@@ -8,6 +8,13 @@
       "when": 1797970861807,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797980832602,
+      "tag": "0001_password_reset_tokens",
+      "breakpoints": true
     }
   ]
 }
