@@ -2,6 +2,7 @@
   "name": "lyceum",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "npm run db:migrate && next dev",
     "build": "npm run db:migrate && next build",

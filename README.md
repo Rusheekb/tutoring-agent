@@ -126,3 +126,7 @@ A few decisions worth knowing about:
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
 | `npm run db:generate` | Create a migration after editing `src/db/schema.ts` |
 | `npm run db:studio` | Browse the database |
+
+## License
+
+[MIT](LICENSE)
